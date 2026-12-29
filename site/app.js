@@ -98,6 +98,7 @@
       if (!brick.alive) continue;
       context.fillStyle = ROW_COLORS[brick.row % ROW_COLORS.length];
       context.fillRect(brick.x, brick.y, brick.w, brick.h);
+      if (brick.cracked) drawCrack(brick);
     }
 
     const paddle = game.paddle;
@@ -109,6 +110,19 @@
       context.arc(game.ball.x, game.ball.y, game.ball.r, 0, Math.PI * 2);
       context.fill();
     }
+  }
+
+  // A dark zigzag: the shape marks the damage, so it does not depend on color.
+  function drawCrack(brick) {
+    const heights = [0.5, 0.15, 0.85, 0.15, 0.85, 0.5];
+    context.beginPath();
+    heights.forEach((height, i) => {
+      const x = brick.x + (brick.w * i) / (heights.length - 1);
+      context.lineTo(x, brick.y + brick.h * height);
+    });
+    context.strokeStyle = '#0b1020';
+    context.lineWidth = 3;
+    context.stroke();
   }
 
   // Fits the board into the space left by the header, controls and help.

@@ -3,7 +3,7 @@ A small brick breaker game for the browser.
 
 **Play:** https://denis-a-evdokimov.github.io/break-the-wall-solo/
 
-Break all 40 bricks with three lives. One brick is one point. The page has no backend, accounts, storage or tracking.
+Break all 40 bricks with three lives. Each removed brick is one point. The last remaining brick takes two hits: the first cracks it, the second removes it. The page has no backend, accounts, storage or tracking.
 
 | Action | Keyboard | Touch |
 |---|---|---|

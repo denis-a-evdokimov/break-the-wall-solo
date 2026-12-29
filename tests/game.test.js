@@ -114,17 +114,57 @@ test('the third miss ends the round', () => {
   assert.strictEqual(G.pause(game), false);
 });
 
-test('breaking the last brick wins and stops the ball', () => {
+function lastBrickGame() {
   const game = G.createGame();
   game.bricks.forEach((b, i) => { b.alive = i === 35; });
   game.score = 39;
-  const brick = game.bricks[35];
+  return game;
+}
+
+function hitFromBelow(game, brick) {
   place(game, brick.x + brick.w / 2, brick.y + brick.h + 8, 0, -260);
   run(game, 0.05);
-  assert.deepStrictEqual([game.phase, game.score], ['won', 40]);
+}
+
+test('the first hit on the last brick cracks it and bounces the ball without a point', () => {
+  const game = lastBrickGame();
+  const brick = game.bricks[35];
+  hitFromBelow(game, brick);
+  assert.deepStrictEqual(
+    [game.phase, game.score, brick.alive, brick.cracked],
+    ['playing', 39, true, true],
+  );
+  assert.ok(game.ball.vy > 0);
+});
+
+test('the second hit removes the last brick, scores, wins and stops the ball', () => {
+  const game = lastBrickGame();
+  const brick = game.bricks[35];
+  hitFromBelow(game, brick);
+  miss(game);
+  assert.strictEqual(brick.cracked, true);
+  hitFromBelow(game, brick);
+  assert.deepStrictEqual([game.phase, game.score, brick.alive], ['won', 40, false]);
   const stopped = { ...game.ball };
   run(game, 1);
   assert.deepStrictEqual(game.ball, stopped);
+});
+
+test('a contact that lasts several steps is one hit', () => {
+  const game = lastBrickGame();
+  const brick = game.bricks[35];
+  // Slow ball that already overlaps the brick, as after breaking its neighbour.
+  place(game, brick.x + brick.w / 2, brick.y + brick.h + 3, 0, -20);
+  run(game, 0.5);
+  assert.deepStrictEqual([game.phase, game.score, brick.alive], ['playing', 39, true]);
+});
+
+test('an earlier brick still breaks on one hit and the last one is then fresh', () => {
+  const game = G.createGame();
+  game.bricks.forEach((b, i) => { b.alive = i === 35 || i === 32; });
+  hitFromBelow(game, game.bricks[32]);
+  assert.deepStrictEqual([game.bricks[32].alive, game.score], [false, 1]);
+  assert.strictEqual(game.bricks[35].cracked, false);
 });
 
 test('pause freezes the round and resume continues from the same place', () => {

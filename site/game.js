@@ -31,6 +31,7 @@
           h: BRICK_HEIGHT,
           row: row,
           alive: true,
+          cracked: false,
         });
       }
     }
@@ -47,6 +48,8 @@
       paddle: { x: (WIDTH - PADDLE_WIDTH) / 2, y: PADDLE_Y, w: PADDLE_WIDTH, h: PADDLE_HEIGHT },
       ball: { x: 0, y: 0, vx: 0, vy: 0, r: BALL_RADIUS },
       bricks: createBricks(),
+      // True from the hit that cracks a brick until the ball leaves it.
+      touching: false,
     };
     restBall(game);
     return game;
@@ -128,12 +131,24 @@
     launch(ball, offset * MAX_BOUNCE);
   }
 
-  function breakBrick(game, previousX, previousY) {
+  function hitBrick(game, previousX, previousY) {
     const ball = game.ball;
     const brick = game.bricks.find((b) => b.alive && overlaps(ball, b));
-    if (!brick) return;
-    brick.alive = false;
-    game.score += 1;
+    if (!brick) {
+      game.touching = false;
+      return;
+    }
+    // One contact is one hit, even when it lasts for several steps.
+    if (game.touching) return;
+
+    // The last remaining brick cracks on the first hit and breaks on the second.
+    if (!brick.cracked && game.bricks.filter((b) => b.alive).length === 1) {
+      brick.cracked = true;
+      game.touching = true;
+    } else {
+      brick.alive = false;
+      game.score += 1;
+    }
 
     // Point the velocity away from the face the ball came through.
     let sideHit = false;
@@ -168,7 +183,7 @@
     ball.y += ball.vy * STEP;
 
     bounceWalls(ball);
-    breakBrick(game, previousX, previousY);
+    hitBrick(game, previousX, previousY);
     if (game.phase !== 'playing') return;
     bouncePaddle(ball, game.paddle, previousY);
 
