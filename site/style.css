@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #0b1020;
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+}
+
+h1 {
+  font-size: 1.1rem;
+}
+
+.stats {
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  font-size: 1rem;
+}
+
+.menu {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  gap: 6px;
+}
+
+button {
+  min-height: 44px;
+  min-width: 76px;
+  padding: 0 8px;
+  border: 2px solid #9fb4e8;
+  border-radius: 8px;
+  background: #1d2a4d;
+  color: #ffffff;
+  font: 600 1rem system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.menu button {
+  touch-action: manipulation;
+}
+
+button:active,
+button.held {
+  background: #3a4f86;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffd866;
+  outline-offset: 1px;
+}
+
+button:disabled {
+  border-style: dashed;
+  background: #131a30;
+  color: #b7c2dd;
+}
+
+#stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#board {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  background: #131a30;
+  outline: 2px solid #9fb4e8;
+  touch-action: none;
+}
+
+#message {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 48%;
+  padding: 10px;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  background: #0b1020;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+#message:empty {
+  visibility: hidden;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.controls button {
+  min-height: 56px;
+  min-width: 0;
+}
+
+.help {
+  list-style: none;
+  color: #dbe3f7;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+/* A short, wide screen puts the controls beside the board. */
+@media (orientation: landscape) and (max-height: 500px) {
+  main {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 12px;
+  }
+
+  #stage {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    height: 100%;
+  }
+}

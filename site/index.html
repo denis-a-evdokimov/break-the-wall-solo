@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="dark">
+  <title>Break the Wall</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Break the Wall</h1>
+      <p class="stats">
+        <span>Points: <strong id="score">0</strong></span>
+        <span>Lives: <strong id="lives">3</strong></span>
+      </p>
+      <div class="menu">
+        <button type="button" id="pause">Pause</button>
+        <button type="button" id="restart">Restart</button>
+      </div>
+    </header>
+
+    <div id="stage">
+      <div id="board">
+        <canvas id="canvas" role="img" aria-label="Game board with bricks, ball and paddle"></canvas>
+        <p id="message" role="status"></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="left" aria-label="Move paddle left">&#9664; Left</button>
+      <button type="button" id="serve">Serve</button>
+      <button type="button" id="right" aria-label="Move paddle right">Right &#9654;</button>
+    </div>
+
+    <ul class="help">
+      <li><b>Keyboard:</b> ← → or A D move, Space serves, P pauses or resumes, R restarts.</li>
+      <li><b>Touch:</b> hold Left or Right, or drag on the board. Tap Serve, Pause, Restart.</li>
+    </ul>
+    <noscript><p>This game needs JavaScript.</p></noscript>
+  </main>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
